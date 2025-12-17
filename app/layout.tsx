@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
+import { Noto_Serif_JP } from 'next/font/google'
 import "./globals.css";
+
+const notoSerifJP = Noto_Serif_JP({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+})
 
 
 export const metadata: Metadata = {
@@ -14,9 +20,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        // className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={notoSerifJP.className}>
+
         {children}
       </body>
     </html>
