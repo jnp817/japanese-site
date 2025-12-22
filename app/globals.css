@@ -5,11 +5,11 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-serif: "Noto Serif JP", serif;
+  --color-primary: #3e2058;
+  --color-bg: #f3f3f3;
+  --transition-slow: 800ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,9 +20,21 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* 背景設定 */
+  background-color: var(--color-bg);
+  background-image: url('/bg_washi.png');
+  background-size: 48px 48px;
+  /* 文字設定 */
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.85;
+  /* 滑らかに文字を描画（アンチエイリアス） */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* はみ出さないよう自動改行 */
+  word-wrap: break-word;
 }
 
 .animate-scroll {
@@ -30,12 +42,64 @@ body {
 }
 
 @keyframes scroll {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.6;
   }
+
   50% {
     transform: translateY(10px);
     opacity: 1;
+  }
+}
+
+@layer utilities {
+  /* 
+   * 縦書き（右から左）
+   * 日本語の標準的な縦書き方向
+   * 使用例: <div className="writing-vertical-rl">...</div>
+   */
+  .writing-vertical-rl {
+    writing-mode: vertical-rl;           /* 標準プロパティ */
+    -webkit-writing-mode: vertical-rl;   /* Safari/Chrome対応 */
+  }
+
+  /* 
+   * 縦書き（左から右）
+   * 英語圏の縦書きなど特殊な用途向け
+   * 使用例: <div className="writing-vertical-lr">...</div>
+   */
+  .writing-vertical-lr {
+    writing-mode: vertical-lr;           /* 標準プロパティ */
+    -webkit-writing-mode: vertical-lr;   /* Safari/Chrome対応 */
+  }
+
+  /* 
+   * 横書き（通常の書き方向に戻す）
+   * 縦書きコンテナ内で部分的に横書きにする場合に使用
+   * 使用例: <footer className="writing-horizontal">...</footer>
+   */
+  .writing-horizontal {
+    writing-mode: horizontal-tb;         /* tb = top to bottom（上から下） */
+  }
+
+  /* 
+   * 文字を正立させる
+   * 英数字を縦書き時に縦向きに表示（90度回転させない）
+   * 使用例: <span className="text-upright">ABC123</span>
+   */
+  .text-upright {
+    text-orientation: upright;
+  }
+
+  /* 
+   * 文字の向きを混在させる（デフォルト）
+   * 日本語は縦向き、英数字は横向き（90度回転）
+   * 使用例: <p className="text-mixed">日本語とABC</p>
+   */
+  .text-mixed {
+    text-orientation: mixed;
   }
 }

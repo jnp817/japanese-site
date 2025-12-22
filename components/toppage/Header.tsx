@@ -16,7 +16,7 @@ export default function Header() {
     const [isOpen, setIsOpen] = useState(false)
 
     return (
-        <header className="fixed top-0 left-0 z-50 h-20 w-full bg-black/50">
+        <header className="absolute top-0 left-0 z-50 h-20 w-full bg-black/50">
             <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-8">
                 {/* ロゴ */}
                 <Image src="/next.svg" alt="ロゴ画像" width={150} height={80} />
